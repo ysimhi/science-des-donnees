@@ -1,0 +1,5 @@
+numpy
+pandas
+# matplotlib 3.11 a supprimé l argument labels= de plt.boxplot, utilisé dans les notebooks
+matplotlib<3.11
+jupyterlab
