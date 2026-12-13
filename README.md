@@ -1,28 +1,58 @@
-# Science des données : analyse, régression, clustering et optimisation en Python
+# Data Science from Scratch
 
-Travaux pratiques réalisés en binôme (Haoran PU et Yael SIMHI) dans le cadre d'un cours de science des données à Sorbonne Université (Faculté des Sciences, campus Pierre et Marie Curie).
+![Python](https://img.shields.io/badge/Python-3.13-1f4e79)
+![NumPy](https://img.shields.io/badge/NumPy-2.5-1f4e79)
+![pandas](https://img.shields.io/badge/pandas-3.0-1f4e79)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-d1711c)
+![notebooks](https://img.shields.io/badge/notebooks-6-8a8a8a)
 
-Les six notebooks vont de l'exploration de données réelles jusqu'aux méthodes numériques qui servent de base à l'apprentissage automatique : régression par moindres carrés, k-moyennes et descente de gradient, chacun écrit à la main avec NumPy plutôt qu'appelé depuis une bibliothèque.
+Six lab projects from a data science course at Sorbonne Université (Faculté des Sciences, Jussieu). Every algorithm here is derived on paper first, then written by hand with NumPy: no scikit-learn, no fitting routine called from a library.
 
-## Contenu
+The notebooks themselves are in French; this page summarises them in English.
 
-| # | Notebook | Thèmes | Données |
-|---|----------|--------|---------|
-| 1 | [Variables qualitatives](notebooks/01_variables_qualitatives_pandas.ipynb) | Pandas, NumPy, sélection et agrégation, tableaux de contingence, visualisation | Lieux d'intérêt de Paris (API Google Maps) |
-| 2 | [Variables quantitatives et histogrammes](notebooks/02_variables_quantitatives_histogrammes.ipynb) | Statistiques descriptives, histogrammes, boîtes à moustaches, histogrammes 2D, analyse spatiale | Notes des lieux parisiens, données simulées |
-| 3 | [Corrélation et régression linéaire](notebooks/03_correlation_regression_lineaire.ipynb) | Covariance, corrélation, moindres carrés (forme scalaire puis matricielle), régression multiple | Budget publicitaire et ventes |
-| 4 | [Clustering](notebooks/04_clustering_kmeans.ipynb) | Algorithme des k-moyennes implémenté pas à pas, pureté des clusters, clustering géographique de Paris | Fruits, lieux d'intérêt, arrondissements |
-| 5 | [Optimisation numérique](notebooks/05_optimisation_numerique.ipynb) | Dichotomie, point fixe, méthode de Newton, Newton alterné, descente de gradient appliquée à la régression | Fonctions tests, budget publicitaire |
-| 6 | [Variables et lois discrètes](notebooks/06_variables_lois_discretes.ipynb) | Lois jointes et marginales, probabilités conditionnelles, espérance et variance, Bernoulli et binomiale | Données simulées |
+<p align="center">
+  <img src="figures/01_kmeans_paris.png" width="700" alt="k-means clustering of Paris points of interest">
+</p>
 
-## Ce que ces travaux montrent
+## Notebooks
 
-- Passer d'une formule mathématique à une implémentation vectorisée (moindres carrés matriciels, gradient).
-- Comparer des méthodes numériques sur leur vitesse de convergence.
-- Évaluer un algorithme non supervisé quand on dispose d'une vérité terrain.
-- Explorer et visualiser des données géolocalisées.
+| # | Notebook | Topics | Data |
+|---|----------|--------|------|
+| 1 | [Qualitative variables](notebooks/01_variables_qualitatives_pandas.ipynb) | pandas and NumPy, selection and aggregation, contingency tables, visualisation | 10,000 Paris points of interest |
+| 2 | [Quantitative variables and histograms](notebooks/02_variables_quantitatives_histogrammes.ipynb) | Descriptive statistics, histograms, box plots, 2D histograms, spatial analysis | Venue ratings, simulated samples |
+| 3 | [Correlation and linear regression](notebooks/03_correlation_regression_lineaire.ipynb) | Covariance, correlation, least squares in scalar then matrix form, multiple regression | Advertising budgets and sales |
+| 4 | [Clustering](notebooks/04_clustering_kmeans.ipynb) | k-means written step by step, cluster purity, geographic clustering of Paris | Fruit measurements, city data |
+| 5 | [Numerical optimisation](notebooks/05_optimisation_numerique.ipynb) | Bisection, fixed point, Newton's method, alternating Newton, gradient descent for regression | Test functions, advertising data |
+| 6 | [Discrete variables and distributions](notebooks/06_variables_lois_discretes.ipynb) | Joint and marginal distributions, conditional probability, expectation and variance, Bernoulli and binomial | Simulations |
 
-## Lancer les notebooks
+## A few results
+
+**Least squares, from the normal equations to the code.** The regression line is obtained by solving $(\mathbf{X}^T\mathbf{X})\mathbf{b} = \mathbf{X}^T\mathbf{y}$, first in closed form for one variable, then in matrix form for three.
+
+<p align="center">
+  <img src="figures/02_least_squares.png" width="520" alt="Least squares fit of sales against TV advertising">
+</p>
+
+**Convergence rates are visible, not just stated.** Bisection needs one more iteration per bit of precision; Newton's method squares its error at each step and reaches machine precision in four.
+
+<p align="center">
+  <img src="figures/04_convergence.png" width="520" alt="Iterations needed by bisection and Newton's method">
+</p>
+
+**Two-dimensional histograms as a spatial tool.** Bars concentrate in a few neighbourhoods, with a quarter of the city containing none at all, while restaurants spread across the whole map. Both have the same mean rating, 3.95, but the bars' rating varies more from one district to another.
+
+<p align="center">
+  <img src="figures/03_bars_restaurants.png" width="760" alt="2D histograms of bars and restaurants in Paris">
+</p>
+
+## What these projects show
+
+- Turning a mathematical formula into vectorised code: matrix least squares, gradients, cluster assignment.
+- Comparing numerical methods on their actual convergence, not on their reputation.
+- Evaluating an unsupervised algorithm when ground truth happens to be available.
+- Exploring and mapping geolocated data.
+
+## Running the notebooks
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -30,10 +60,10 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Les six notebooks sont complets et ont été ré-exécutés de bout en bout, sans erreur : toutes les figures et tous les résultats affichés sont ceux du code tel qu'il est écrit ici. L'exécution a été faite avec Python 3.13, pandas 3.0 et matplotlib 3.10.
+All six notebooks run end to end without errors; every figure and number shown is produced by the code as written here, with Python 3.13, pandas 3.0 and matplotlib 3.10. The figures on this page are regenerated by `figures/make_readme_figures.py`.
 
-Les fichiers de données fournis par l'équipe pédagogique (`poi-paris.csv`, `advertising.csv`, `fruits.csv`, `arrondissements.csv`) ne sont pas redistribués dans ce dépôt. Pour ré-exécuter les notebooks, placez-les dans le dossier `notebooks/`. Les résultats restent lisibles sur GitHub sans les relancer.
+The course data files (`poi-paris.csv`, `advertising.csv`, `fruits.csv`, `arrondissements.csv`) are not redistributed here. To re-run the notebooks, place them in the `notebooks/` folder. The saved outputs make the results readable on GitHub without running anything.
 
-## Outils
+## Tools
 
-Python 3, NumPy, Pandas, Matplotlib, Jupyter.
+Python 3, NumPy, pandas, Matplotlib, Jupyter.
